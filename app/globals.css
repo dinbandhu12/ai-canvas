@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Dark theme (default) ─────────────────────────────────── */
+:root {
+  --bg-base:          #0A0A0A;
+  --bg-surface:       #111111;
+  --bg-elevated:      #161616;
+  --bg-sidebar:       #0D0D0D;
+  --bg-input:         #0D0D0D;
+
+  --border-default:   #222222;
+  --border-hover:     #333333;
+  --border-active:    #444444;
+  --border-focus:     #2563EB;
+
+  --accent:           #2563EB;
+  --accent-hover:     #1D4ED8;
+
+  --text-primary:     #F5F5F5;
+  --text-secondary:   #888888;
+  --text-muted:       #555555;
+  --text-placeholder: #444444;
+
+  --success:          #16A34A;
+  --warning:          #D97706;
+  --error:            #DC2626;
+
+  /* Badge tints */
+  --badge-idle-bg:        #1A1A1A;
+  --badge-idle-text:      #555555;
+  --badge-generating-bg:  #1A1000;
+  --badge-done-bg:        #0A1A0A;
+  --badge-error-bg:       #1A0A0A;
+
+  /* Status bg tints (for error borders, info boxes) */
+  --tint-success-bg:  #0A1A0A;
+  --tint-success-border: #1A3A1A;
+  --tint-error-bg:    #1A0A0A;
+  --tint-error-border:#3A1A1A;
+  --tint-warn-bg:     #1A1000;
+  --tint-warn-border: #3A2000;
+
+  --divider:          #1A1A1A;
+  --canvas-dot:       #1E1E1E;
+  --shadow-lg:        0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-xl:        0 8px 24px rgba(0, 0, 0, 0.6);
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --transition: 150ms ease;
+
+  /* React Flow controls */
+  --rf-controls-bg:     #111111;
+  --rf-controls-border: #222222;
+  --rf-controls-btn-hover: #161616;
+  --rf-handle-bg:       #333333;
+  --rf-handle-border:   #444444;
+  --rf-minimap-bg:      #0D0D0D;
+  --rf-mask:            rgba(0, 0, 0, 0.6);
+}
+
+/* ─── Light theme ───────────────────────────────────────────── */
+[data-theme="light"] {
+  --bg-base:          #F5F5F4;
+  --bg-surface:       #FFFFFF;
+  --bg-elevated:      #EFEFEE;
+  --bg-sidebar:       #F8F8F7;
+  --bg-input:         #FFFFFF;
+
+  --border-default:   #E2E2E0;
+  --border-hover:     #C8C8C4;
+  --border-active:    #AAAAAA;
+  --border-focus:     #2563EB;
+
+  --text-primary:     #111111;
+  --text-secondary:   #555555;
+  --text-muted:       #999999;
+  --text-placeholder: #BBBBBB;
+
+  --badge-idle-bg:        #EBEBEB;
+  --badge-idle-text:      #888888;
+  --badge-generating-bg:  #FFFBEB;
+  --badge-done-bg:        #F0FDF4;
+  --badge-error-bg:       #FEF2F2;
+
+  --tint-success-bg:     #F0FDF4;
+  --tint-success-border: #BBF7D0;
+  --tint-error-bg:       #FEF2F2;
+  --tint-error-border:   #FECACA;
+  --tint-warn-bg:        #FFFBEB;
+  --tint-warn-border:    #FDE68A;
+
+  --divider:          #E8E8E6;
+  --canvas-dot:       #D8D8D4;
+  --shadow-lg:        0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-xl:        0 8px 24px rgba(0, 0, 0, 0.12);
+
+  --rf-controls-bg:     #FFFFFF;
+  --rf-controls-border: #E2E2E0;
+  --rf-controls-btn-hover: #F5F5F4;
+  --rf-handle-bg:       #C8C8C4;
+  --rf-handle-border:   #AAAAAA;
+  --rf-minimap-bg:      #F8F8F7;
+  --rf-mask:            rgba(255, 255, 255, 0.6);
+}
+
+/* ─── Reset ─────────────────────────────────────────────────── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; overflow: hidden; }
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background 200ms ease, color 200ms ease;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+*:focus:not(:focus-visible) { outline: none; }
+
+/* ─── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-active); }
+
+/* ─── Canvas dot grid ───────────────────────────────────────── */
+.canvas-bg {
+  background-color: var(--bg-base);
+  background-image: radial-gradient(circle, var(--canvas-dot) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+}
+
+/* ─── Animated edge ─────────────────────────────────────────── */
+.animated-edge {
+  stroke: var(--accent);
+  stroke-dasharray: 6 3;
+  animation: dash 1.2s linear infinite;
+  filter: drop-shadow(0 0 3px rgba(37, 99, 235, 0.4));
+}
+@keyframes dash { to { stroke-dashoffset: -18; } }
+
+/* ─── Status pulse dot ──────────────────────────────────────── */
+.pulse-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--warning);
+  animation: pulse-anim 1.5s ease-in-out infinite;
+}
+@keyframes pulse-anim { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+/* ─── Shimmer skeleton ──────────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--bg-elevated) 25%,
+    var(--border-default) 50%,
+    var(--bg-elevated) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* ─── Spinner ───────────────────────────────────────────────── */
+.spinner {
+  width: 16px; height: 16px;
+  border: 2px solid var(--border-default);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 600ms linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ─── React Flow overrides ──────────────────────────────────── */
+.react-flow__renderer { z-index: 0; }
+
+.react-flow__controls {
+  background: var(--rf-controls-bg);
+  border: 1px solid var(--rf-controls-border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-lg);
+}
+.react-flow__controls-button {
+  background: var(--rf-controls-bg);
+  border: none;
+  border-bottom: 1px solid var(--rf-controls-border);
+  color: var(--text-secondary);
+  transition: all 150ms ease;
+}
+.react-flow__controls-button:hover {
+  background: var(--rf-controls-btn-hover);
+  color: var(--text-primary);
+}
+.react-flow__controls-button svg { fill: currentColor; }
+
+.react-flow__minimap {
+  background: var(--rf-minimap-bg);
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+}
+.react-flow__background { display: none; }
+
+.react-flow__node.selected .node-container {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+}
+
+.react-flow__handle {
+  width: 10px !important;
+  height: 10px !important;
+  background: var(--rf-handle-bg) !important;
+  border: 1.5px solid var(--rf-handle-border) !important;
+  transition: all 150ms ease;
+}
+.react-flow__handle:hover {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+.react-flow__handle-connecting {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+.react-flow__edge-path {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
